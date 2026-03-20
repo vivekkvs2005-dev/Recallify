@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"/>
+
+    <link rel="stylesheet" href="./styles.css">
+    <title>Recallify | Recall Stuff</title>
+</head>
+<body>
+    <section class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-layer-group"></i>
+                <span>Recallify</span>
+            </div>
+            <button id="studyAllBtn" class="btn btn-primary">
+            <i class="fas fa-graduation-cap"></i> Study All
+        </button>
+        </header>
+
+        <div class="main-content">
+            <div class="flashcard-form">
+                <h2>Create New Flashcard</h2>
+                <div class="form-group">
+                    <label for="flashcardTitle">Title</label>
+                    <input type="text" id="flashcardTitle" class="form-control" placeholder="Enter Title...">
+                </div>
+                <div class="form-group">
+                    <label for="flashcardFront">Front Content</label>
+                    <textarea id="flashcardFront" class="form-control" placeholder="Enter Front Content..."></textarea>
+                </div >
+                <div class="form-group">
+                    <label for="flashcardBack">Back Content</label>
+                    <textarea id="flashcardBack" class="form-control" placeholder="Enter Back Content..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button id="saveFlashcardBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button id="clearFormBtn" class="btn btn-outline">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <div class="flashcards-section">
+                <div class="actions-bar">
+                    <div class="stats" id="statsDisplay">0 flashcards</div>
+                </div>
+
+                <div class="flashcard-container" id="flashcardsContainer">
+                    <div class="empty-state">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>No Flashcards Yet</h3>
+                        <p>Create your first flashcard to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Study Mode Modal -->
+     <div class="study-mode" id="studyMode">
+        <div class="study-card" id="studyCard">
+            <button class="close-study" id="closeStudy"> <i class="fas fa-times"></i> </button>
+
+            <div class="study-card-front">
+                <h2 id="studyFrontTitle">Front Title</h2>
+                <p id="studyFrontContent">Front Content goes here...</p>
+                <button class="btn btn-primary" id="flipStudyCardBtn">
+                    <i class="fas fa-redo"></i>
+                    Flip Card
+                </button>
+            </div>
+
+            <div class="study-card-back">
+                <h2>Answer</h2>
+                <p id="studyBackContent">Back Content goes here...</p>
+            </div>
+        </div>
+     </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
